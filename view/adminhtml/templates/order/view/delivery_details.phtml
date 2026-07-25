@@ -1,0 +1,42 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Sales\Api\Data\OrderInterface|null $order */
+$order = $block->getOrder();
+
+if ($order === null) {
+    return;
+}
+
+$deliveryDate = (string)$order->getDeliveryDate();
+$deliverySlot = (string)$order->getDeliveryTimeSlot();
+$deliveryInstructions = (string)$order->getDeliveryInstructions();
+?>
+
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?php echo $block->escapeHtml(__('Delivery Details')); ?></span>
+    </div>
+
+    <div class="admin__page-section-content">
+
+        <table class="admin__table-secondary">
+
+            <tr>
+                <th><?php echo $block->escapeHtml(__('Delivery Date')); ?></th>
+                <td><?php echo $block->escapeHtml($deliveryDate); ?></td>
+            </tr>
+
+            <tr>
+                <th><?php echo $block->escapeHtml(__('Delivery Time Slot')); ?></th>
+                <td><?php echo $block->escapeHtml($deliverySlot); ?></td>
+            </tr>
+
+            <tr>
+                <th><?php echo $block->escapeHtml(__('Delivery Instructions')); ?></th>
+                <td><?php echo nl2br($block->escapeHtml($deliveryInstructions)); ?></td>
+            </tr>
+
+        </table>
+
+    </div>
+</section>

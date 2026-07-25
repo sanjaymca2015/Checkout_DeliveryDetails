@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Quote Table -->
+    <table name="quote" resource="checkout">
+        <column xsi:type="date"
+                name="delivery_date"
+                nullable="true"
+                comment="Delivery Date"/>
+        <column xsi:type="varchar"
+                name="delivery_time_slot"
+                nullable="true"
+                length="100"
+                comment="Delivery Time Slot"/>
+        <column xsi:type="text"
+                name="delivery_instructions"
+                nullable="true"
+                comment="Delivery Instructions"/>
+    </table>
+
+    <!-- Sales Order Table -->
+    <table name="sales_order" resource="sales">
+        <column xsi:type="date"
+                name="delivery_date"
+                nullable="true"
+                comment="Delivery Date"/>
+        <column xsi:type="varchar"
+                name="delivery_time_slot"
+                nullable="true"
+                length="100"
+                comment="Delivery Time Slot"/>
+        <column xsi:type="text"
+                name="delivery_instructions"
+                nullable="true"
+                comment="Delivery Instructions"/>
+    </table>
+</schema>

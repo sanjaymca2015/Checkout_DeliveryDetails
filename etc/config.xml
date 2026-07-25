@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/config.xsd">
+    <default>
+        <deliverydetails>
+            <general>
+                <enable>1</enable>
+            </general>
+             <time_slots><![CDATA[
+                9-12|9 AM - 12 PM
+                12-3|12 PM - 3 PM
+                3-6|3 PM - 6 PM
+                ]]></time_slots>
+        </deliverydetails>
+    </default>
+</config>
