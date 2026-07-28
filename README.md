@@ -1,4 +1,1 @@
-
-This is testing file.
-
-This is new file.
+This is testing file. This is testing
