@@ -34,6 +34,8 @@ class Data extends AbstractHelper
      * 9-12|9 AM - 12 PM
      * 12-3|12 PM - 3 PM
      * 3-6|3 PM - 6 PM
+     *
+     * @return array<int,array<string,string>>
      */
     public function getTimeSlotOptions(): array
     {

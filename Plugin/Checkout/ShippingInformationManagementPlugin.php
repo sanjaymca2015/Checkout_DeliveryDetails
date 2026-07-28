@@ -38,16 +38,16 @@ class ShippingInformationManagementPlugin
         ShippingInformationInterface $addressInformation
     ): array {
         $shippingAddress = $addressInformation->getShippingAddress();
-        $extensionAttributes = $shippingAddress->getExtensionAttributes();
+        $ext = $shippingAddress->getExtensionAttributes();
 
-        if ($extensionAttributes === null) {
+        if ($ext === null) {
             return [$cartId, $addressInformation];
         }
 
         $quote = $this->quoteRepository->getActive($cartId);
-        $quote->setDeliveryDate($extensionAttributes->getDeliveryDate());
-        $quote->setDeliveryTimeSlot($extensionAttributes->getDeliveryTimeSlot());
-        $quote->setDeliveryInstructions($extensionAttributes->getDeliveryInstructions());
+        $quote->setDeliveryDate($ext->getDeliveryDate());
+        $quote->setDeliveryTimeSlot($ext->getDeliveryTimeSlot());
+        $quote->setDeliveryInstructions($ext->getDeliveryInstructions());
         $this->quoteRepository->save($quote);
 
         return [$cartId, $addressInformation];
